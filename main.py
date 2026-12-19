@@ -1,42 +1,35 @@
-"""Explain a data analyst's job the way you'd tell your grandma.
+"""Explaining cloud engineering at the kitchen table.
 
-No dashboards, no pipelines — just receipts and soup, the two
-languages every grandmother already speaks fluently.
+Grandma does not need the word 'server'. She knows filing cabinets,
+the sky, and photos that must not fall out — so the job description
+is rebuilt entirely from objects already in her house and garden.
 """
 
 import pathlib
 
-WORDS_ALLOWED = 25
 
-# One sentence, addressed to Grandma directly, because the brief is
-# a conversation rather than a job description.
-EXPLANATION = (
-    "Grandma, I'm a data analyst: I read the shop's receipts all day "
-    "and tell the owner which soup people actually love."
-)
-
-
-def translate_for_grandma(sentence):
-    """Reject anything that rambles or splits into two sentences."""
-    words = sentence.split()
-    assert len(words) <= WORDS_ALLOWED, (
-        f"{len(words)} words is too long for one breath at the table"
+class KitchenTableExplanation:
+    job = "cloud engineer"
+    plain_words = (
+        "Grandma, I'm a cloud engineer: I fix invisible filing cabinets "
+        "in the sky so strangers' photos don't fall out."
     )
-    if sentence.count(".") != 1 or not sentence.endswith("."):
-        raise ValueError("grandma gets one sentence, full stop")
-    # The translation only works if both halves survive: the real
-    # job title up front, and the soup at the end to make it human.
-    if "data analyst" not in sentence or "soup" not in sentence:
-        raise ValueError("keep the job title and the soup")
-    return sentence
+
+    def say_it(self):
+        words = self.plain_words.split()
+        if len(words) > 25:
+            raise ValueError(f"{len(words)} words is too many for one breath")
+        if self.plain_words.count(".") + self.plain_words.count("!") > 1:
+            raise ValueError("one sentence only, or Grandma asks questions")
+        print(self.plain_words)
+        try:
+            folder = pathlib.Path("/output")
+            folder.mkdir(parents=True, exist_ok=True)
+            (folder / "entry.txt").write_text(
+                self.plain_words + "\n", encoding="utf-8"
+            )
+        except OSError:
+            pass
 
 
-def main():
-    line = translate_for_grandma(EXPLANATION)
-    destination = pathlib.Path("/output")
-    destination.mkdir(parents=True, exist_ok=True)
-    (destination / "entry.txt").write_text(line + "\n", encoding="utf-8")
-    print(line)
-
-
-main()
+KitchenTableExplanation().say_it()
